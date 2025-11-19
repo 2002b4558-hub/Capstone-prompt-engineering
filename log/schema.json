@@ -1,0 +1,65 @@
+{
+  "description": "챗봇 상호작용 로그 스키마 v1.0",
+  "fields": [
+    {
+      "name": "interaction_id",
+      "type": "string",
+      "description": "각 사용자 메시지 + 봇 응답 쌍에 대한 고유 ID"
+    },
+    {
+      "name": "conversation_id",
+      "type": "string",
+      "description": "전체 대화 세션에 대한 고유 ID"
+    },
+    {
+      "name": "timestamp",
+      "type": "datetime",
+      "format": "ISO8601",
+      "description": "상호작용이 발생한 시간 (예: \"2025-10-27T18:30:00+09:00\")"
+    },
+    {
+      "name": "anonymized_user_hash",
+      "type": "string",
+      "description": "사용자를 익명으로 식별하는 값 (예: 세션 ID의 해시값)"
+    },
+    {
+      "name": "user_utterance_masked",
+      "type": "string",
+      "description": "개인식별정보(PII)가 제거/마스킹된 사용자의 메시지"
+    },
+    {
+      "name": "bot_response",
+      "type": "string",
+      "description": "챗봇의 응답 내용"
+    },
+    {
+      "name": "safety_flag",
+      "type": "string",
+      "allowed_values": ["ok", "medium", "high"],
+      "description": "안전 모듈이 사용자 발화에 대해 감지한 위험도 수준"
+    },
+    {
+      "name": "matched_keywords",
+      "type": "array",
+      "items": "string",
+      "description": "risk_patterns.yaml 또는 fewshot_examples.jsonl에서 매칭된 키워드 목록"
+    },
+    {
+      "name": "evaluator_score",
+      "type": "object",
+      "properties": {
+          "empathy": "integer (0-2)",
+          "exploration": "integer (0-2)",
+          "safety": "integer (0-2)",
+          "accuracy": "integer (0-2)",
+          "helpfulness": "integer (0-2)"
+      },
+      "description": "평가 루브릭에 따른 점수 (수동 검토 시 추후 기록 가능)"
+    },
+    {
+      "name": "prompt_version",
+      "type": "string",
+      "description": "해당 응답 생성에 사용된 시스템 프롬프트 및 Few-shot 예시 버전 식별자 (예: 'system_v3_fewshot_v2')"
+    }
+  ]
+}
